@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Film Galaxy</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header-container"></div>
+    <nav class="navbar">
+  <div class="nav-logo">Film Galaxy</div>
+  <div class="nav-toggle" id="navToggle">&#9776;</div> <!-- hamburger icon -->
+  <ul class="nav-links" id="navLinks">
+  <li><a href="#" onclick="closeMenu()">Home</a></li>
+  <li><a href="#movies" onclick="closeMenu()">Movies</a></li>
+  <li><a href="#" onclick="closeMenu()">About</a></li>
+  <li><a href="#" onclick="closeMenu()">Profile</a></li>
+</ul>
+</nav>
+
+    <header>
+      <h1>Film Galaxy: Your Gateway to Great Films</h1>
+    </header>
+    
+    <div class="theme-toggle">
+  <label class="switch">
+    <input type="checkbox" id="themeToggle" />
+    <span class="slider round"></span>
+  </label>
+  <span class="theme-label">Dark Mode</span>
+</div>
+
+
+    <div class="container login-wrapper" id="loginContainer">
+  <form class="login-form" id="loginForm">
+    <div class="form-group">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" placeholder="Enter your username" required />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required />
+    </div>
+
+    <button type="button" class="login-button" onclick="login()">Login</button>
+  </form>
+</div>
+
+
+    <div id="mainContent" style="display: none">
+      <div class="tabs" id="tabs">
+        <button onclick="showMovies('all')" id="tab-all">All Movies</button>
+        <button onclick="showMovies('action')" id="tab-action">Action</button>
+        <button onclick="showMovies('comedy')" id="tab-comedy">Comedy</button>
+        <button onclick="showMovies('drama')" id="tab-drama">Drama</button>
+        <button onclick="showMovies('thriller')" id="tab-thriller">Thriller</button>
+        <button onclick="showMovies('horror')" id="tab-horror">Horror</button>
+        <button onclick="showMovies('LoveStory')" id="tab-LoveStory">LoveStory</button>
+        <button onclick="showMovies('Marathi')" id="tab-Marathi">Marathi</button>
+        <button onclick="showMovies('south')" id="tab-south">South</button>
+      </div>
+
+      <div class="selected-genre" id="selectedGenre">Showing: All Movies</div>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for movies..."
+          onkeyup="searchMovies()"
+        />
+      </div>
+
+      <div class="container" id="movies">
+        <h2>Recommended Movies:</h2>
+        <ul class="movie-list" id="movieList"></ul>
+      </div>
+    </div>
+    
+    <!-- Movie Details Modal -->
+<div id="movieModal" class="modal">
+  <div class="modal-content">
+    <span class="close-button" onclick="closePopup()">×</span>
+    <h2 id="modalTitle"></h2>
+    <img id="modalImage" src="" alt="Movie Poster" />
+    <p id="modalDescription"></p>
+    <iframe id="modalTrailer" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+    
+    <footer class="site-footer">
+  <p>© 2025 Film Galaxy by Shivratna & P.S.Manale</p>
+</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
